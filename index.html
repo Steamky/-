@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>С Днём Победы! | 9 мая открытка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* легкий эффект "открытки", не мешает тексту */
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1a3f2c 0%, #0e2a1c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', 'Times New Roman', serif;
+            padding: 20px;
+            cursor: default;
+        }
+
+        /* конверт-карточка с эффектом свечения */
+        .card {
+            max-width: 750px;
+            width: 100%;
+            background: #fffef7;
+            background-image: radial-gradient(circle at 10% 20%, rgba(215, 180, 100, 0.08) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            border-radius: 48px 28px 48px 28px;
+            box-shadow: 0 30px 40px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 215, 120, 0.3), 0 0 0 12px #f3e1be, 0 0 0 14px #b9472e;
+            transition: transform 0.2s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        /* внутреннее содержимое */
+        .inner {
+            padding: 30px 30px 45px;
+            position: relative;
+        }
+
+        /* ленточка георгиевская (декор) */
+        .ribbon {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            width: 160px;
+            height: 48px;
+            background: repeating-linear-gradient(45deg, #f7b32b, #f7b32b 12px, #2c2c2c 12px, #2c2c2c 24px);
+            transform: rotate(35deg);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 2;
+            border-radius: 4px;
+            opacity: 0.9;
+        }
+
+        /* звезда лавровая ветка */
+        .hero-star {
+            text-align: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .star-icon {
+            font-size: 70px;
+            filter: drop-shadow(2px 6px 12px rgba(0,0,0,0.2));
+            display: inline-block;
+            animation: gentleGlow 2.5s infinite alternate;
+        }
+
+        @keyframes gentleGlow {
+            0% { text-shadow: 0 0 2px #ffd966, 0 0 4px #ffb347; transform: scale(1);}
+            100% { text-shadow: 0 0 12px #ffbb33, 0 0 20px #ff9100; transform: scale(1.02);}
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            text-align: center;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #a1211b;
+            text-shadow: 3px 3px 0 #ffcf9a;
+            margin: 10px 0 5px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .sub {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #3d2a1a;
+            background: #fff0cfc9;
+            display: inline-block;
+            width: auto;
+            margin: 0 auto 20px;
+            padding: 6px 18px;
+            border-radius: 60px;
+            backdrop-filter: blur(3px);
+            letter-spacing: 0.5px;
+        }
+
+        .sub-wrapper {
+            text-align: center;
+        }
+
+        .poem {
+            background: #fef6e0;
+            padding: 20px 25px;
+            border-radius: 60px 20px 60px 20px;
+            margin: 25px 0;
+            box-shadow: inset 0 1px 5px rgba(99, 57, 34, 0.1), 0 8px 18px rgba(0,0,0,0.05);
+            border-left: 6px solid #e6a017;
+            font-style: normal;
+        }
+
+        .poem p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #2d2418;
+            margin-bottom: 16px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .poem .verse {
+            font-style: italic;
+            font-family: 'Segoe UI', 'Georgia', serif;
+        }
+
+        .signature {
+            text-align: right;
+            font-family: 'Kaushan Script', cursive;
+            font-size: 1.4rem;
+            color: #995522;
+            margin-top: 8px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .soldier-silhouette {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 20px 0 5px;
+        }
+
+        .medal {
+            font-size: 2rem;
+            background: #f0e1b6;
+            border-radius: 50%;
+            width: 64px;
+            height: 64px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .flower-div {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .carnation {
+            display: inline-flex;
+            gap: 12px;
+            background: #fdedc5;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 1.4rem;
+        }
+
+        button {
+            background: #b3412e;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 12px 28px;
+            border-radius: 44px;
+            font-size: 1.05rem;
+            font-family: inherit;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 0 #632818;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #632818;
+        }
+
+        .firework-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #9b7a4b;
+            margin-top: 25px;
+            border-top: 1px dashed #e9cf9a;
+            padding-top: 15px;
+        }
+
+        @media (max-width: 550px) {
+            .inner {
+                padding: 20px 18px 30px;
+            }
+            h1 {
+                font-size: 2.4rem;
+            }
+            .poem p {
+                font-size: 0.95rem;
+            }
+            .ribbon {
+                width: 120px;
+                height: 38px;
+                top: 18px;
+                right: -25px;
+            }
+            .star-icon {
+                font-size: 52px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="ribbon"></div>
+    <div class="inner">
+        <div class="hero-star">
+            <span class="star-icon">⭐️🌟⭐️</span>
+        </div>
+        <h1>9 МАЯ</h1>
+        <div class="sub-wrapper">
+            <div class="sub">День Великой Победы</div>
+        </div>
+
+        <div class="poem">
+            <p>🌹 Пусть память прошлого живет в сердцах всегда,<br>
+            Спасибо дедам, прадедам — за мирные года!<br>
+            За небо чистое, за детский звонкий смех,<br>
+            За то, что Родина у нас одна на всех.</p>
+            <p>🍂 Сквозь пламя, дым и свист снарядов,<br>
+            Сквозь боль утрат и горечь госпиталей<br>
+            Они дошли — до Рейхстага, до Парада,<br>
+            Чтоб мы под мирным солнцем просыпались.</p>
+            <div class="signature">✧ С благодарностью, потомки ✧</div>
+        </div>
+
+        <div class="soldier-silhouette">
+            <div class="medal">🎖️</div>
+            <div class="medal">🏅</div>
+            <div class="medal">🌺</div>
+        </div>
+
+        <div class="flower-div">
+            <div class="carnation">
+                <span>🌸</span> <span>Гвоздика Памяти</span> <span>🌸</span>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <button id="saluteBtn">
+                <span>🎆</span> ЗАЖГИ САЛЮТ ПОБЕДЫ <span>🎇</span>
+            </button>
+        </div>
+        <footer>
+            Вечная слава героям! 1941-1945
+        </footer>
+    </div>
+</div>
+
+<canvas id="fireworksCanvas" class="firework-canvas"></canvas>
+
+<script>
+    (function() {
+        // === Эффект салюта (частицы + звуковые импульсы без звука, только зрение) ===
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let fireworks = [];
+        let particles = [];
+        let animationId = null;
+        let active = false;
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+        });
+        
+        // случайное число от min до max
+        function randomRange(min, max) {
+            return min + Math.random() * (max - min);
+        }
+        
+        // частица одного "взрыва"
+        class Particle {
+            constructor(x, y, color, radius, vx, vy, gravity, alphaDecay) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.radius = radius;
+                this.vx = vx;
+                this.vy = vy;
+                this.gravity = gravity;
+                this.alpha = 1;
+                this.alphaDecay = alphaDecay || 0.015;
+                this.fade = 0.96;
+            }
+            update() {
+                this.vx *= this.fade;
+                this.vy = this.vy * this.fade + this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.alphaDecay;
+                return this.alpha > 0;
+            }
+            draw(ctx) {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+        
+        class Firework {
+            constructor(x, y, targetY) {
+                this.x = x;
+                this.y = y;
+                this.targetY = targetY;
+                this.vy = randomRange(-12, -7);
+                this.vx = (Math.random() - 0.5) * 2;
+                this.radius = 2.5;
+                this.color = `hsl(${Math.random() * 60 + 20}, 80%, 60%)`; // золотисто-красные оттенки
+                this.gravity = 0.2;
+                this.exploded = false;
+                this.alpha = 1;
+            }
+            update() {
+                if (!this.exploded) {
+                    this.vy += this.gravity;
+                    this.y += this.vy;
+                    this.x += this.vx;
+                    if (this.vy >= 0 || this.y <= this.targetY) {
+                        this.exploded = true;
+                        return false; // взорвался, создаем частицы
+                    }
+                    return true;
+                }
+                return false;
+            }
+            draw(ctx) {
+                if (!this.exploded) {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                }
+            }
+            explode() {
+                const particleCount = randomRange(45, 80);
+                const baseColor = `hsl(${Math.random() * 360}, 85%, 65%)`;
+                const colors = [
+                    `hsl(${randomRange(0, 40)}, 85%, 60%)`,
+                    `hsl(${randomRange(30, 70)}, 85%, 65%)`,
+                    `hsl(${randomRange(45, 90)}, 85%, 65%)`,
+                    `#f5cb5c`,
+                    `#e25822`,
+                    `#e03a1a`,
+                    `#ffcc44`,
+                    `#d64531`
+                ];
+                for (let i = 0; i < particleCount; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = randomRange(2, 7);
+                    const vx = Math.cos(angle) * speed * (Math.random() * 1.2);
+                    const vy = Math.sin(angle) * speed * (Math.random() * 1.2);
+                    const colorChoice = colors[Math.floor(Math.random() * colors.length)];
+                    const radiusPart = randomRange(1.6, 3.8);
+                    const gravityPart = randomRange(0.08, 0.22);
+                    const decay = randomRange(0.012, 0.025);
+                    const particle = new Particle(this.x, this.y, colorChoice, radiusPart, vx, vy, gravityPart, decay);
+                    particles.push(particle);
+                }
+                // маленькое ядро-искра
+                for (let i=0; i<12; i++) {
+                    let ang = Math.random() * Math.PI*2;
+                    let rad = randomRange(1,3.5);
+                    let sp = randomRange(2,5);
+                    let px = new Particle(this.x, this.y, '#fff5c4', rad, Math.cos(ang)*sp, Math.sin(ang)*sp, 0.12, 0.025);
+                    particles.push(px);
+                }
+            }
+        }
+        
+        function addFireworkFromRandom() {
+            if (!active) return;
+            const x = randomRange(canvas.width * 0.15, canvas.width * 0.85);
+            const targetY = randomRange(canvas.height * 0.2, canvas.height * 0.55);
+            const startY = canvas.height - randomRange(5, 40);
+            const fw = new Firework(x, startY, targetY);
+            fireworks.push(fw);
+        }
+        
+        function updateAndDraw() {
+            if (!active) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.filter = 'blur(0px)';
+            
+            // обновляем фейерверки
+            for (let i = 0; i < fireworks.length; i++) {
+                const f = fireworks[i];
+                const alive = f.update();
+                if (f.exploded) {
+                    f.explode();
+                    fireworks.splice(i,1);
+                    i--;
+                } else if (!alive && !f.exploded) {
+                    // если ракета не долетела (нештатно)
+                    fireworks.splice(i,1);
+                    i--;
+                } else {
+                    f.draw(ctx);
+                }
+            }
+            
+            // обновляем частицы
+            for (let i=0; i<particles.length; i++) {
+                const p = particles[i];
+                const keep = p.update();
+                if (!keep) {
+                    particles.splice(i,1);
+                    i--;
+                } else {
+                    p.draw(ctx);
+                }
+            }
+            
+            // интерактивный "дымок" небольшой градиент затемнения (но эффект прозрачности приятный)
+            if (particles.length > 0 || fireworks.length > 0) {
+                ctx.globalCompositeOperation = 'lighter';
+                // легкое свечение
+            } else {
+                // если ничего нет — чистим фон черным полупрозрачным чтобы исчезло
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.fillStyle = 'rgba(0,0,0,0.05)';
+                ctx.fillRect(0,0, canvas.width, canvas.height);
+            }
+            
+            // инерция
+            if (fireworks.length === 0 && particles.length === 0 && active === true) {
+                // если салют завершился, можно оставить активным, но не добавляем новые
+                // но добавим пару дополнительных, если была кнопка? нет, по таймеру только когда актив
+                if (window._extraSalvo) clearTimeout(window._extraSalvo);
+            }
+            
+            if (active) {
+                requestAnimationFrame(updateAndDraw);
+            } else {
+                // если деактивируем, стираем всё
+                ctx.clearRect(0,0, canvas.width, canvas.height);
+            }
+        }
+        
+        let intervalSalvo = null;
+        
+        function startFireworks( durationSec = 6 ) {
+            if (active) {
+                // если уже идет, добавим новых еще немного и продлим
+                if(intervalSalvo) clearInterval(intervalSalvo);
+                active = true;
+                // накидаем 6 дополнительных
+                for(let i=0; i<6; i++) {
+                    setTimeout(() => { if(active) addFireworkFromRandom(); }, i*160);
+                }
+                intervalSalvo = setInterval(() => {
+                    if(active) addFireworkFromRandom();
+                }, 550);
+                setTimeout(() => {
+                    if(active) {
+                        // плавное завершение
+                        if(intervalSalvo) clearInterval(intervalSalvo);
+                        intervalSalvo = null;
+                        // через 3 секунды отключаем полностью активность (дожидаемся догорания)
+                        setTimeout(() => {
+                            if(fireworks.length === 0 && particles.length === 0 && active) {
+                                active = false;
+                                if(animationId) cancelAnimationFrame(animationId);
+                                animationId = null;
+                                ctx.clearRect(0,0, canvas.width, canvas.height);
+                            } else {
+                                // еще подождем
+                                let waitClear = setInterval(() => {
+                                    if(fireworks.length === 0 && particles.length === 0) {
+                                        active = false;
+                                        if(animationId) cancelAnimationFrame(animationId);
+                                        animationId = null;
+                                        ctx.clearRect(0,0, canvas.width, canvas.height);
+                                        clearInterval(waitClear);
+                                    }
+                                }, 300);
+                                setTimeout(() => {
+                                    if(active) {
+                                        active = false;
+                                        if(animationId) cancelAnimationFrame(animationId);
+                                        animationId = null;
+                                        ctx.clearRect(0,0, canvas.width, canvas.height);
+                                        if(waitClear) clearInterval(waitClear);
+                                    }
+                                }, 4000);
+                            }
+                        }, 1200);
+                    }
+                }, durationSec * 1000);
+                return;
+            }
+            
+            // первый запуск
+            active = true;
+            resizeCanvas();
+            fireworks = [];
+            particles = [];
+            ctx.clearRect(0,0, canvas.width, canvas.height);
+            
+            // запустим несколько первых залпов
+            for(let i=0;i<5;i++) {
+                setTimeout(() => addFireworkFromRandom(), i*200);
+            }
+            intervalSalvo = setInterval(() => {
+                if(active) addFireworkFromRandom();
+            }, 550);
+            
+            // остановка через durationSec
+            setTimeout(() => {
+                if(intervalSalvo) clearInterval(intervalSalvo);
+                intervalSalvo = null;
+                setTimeout(() => {
+                    if(active && fireworks.length === 0 && particles.length === 0) {
+                        active = false;
+                        if(animationId) cancelAnimationFrame(animationId);
+                        animationId = null;
+                        ctx.clearRect(0,0, canvas.width, canvas.height);
+                    } else if(active) {
+                        // дожидаемся завершения оставшихся частиц
+                        let checker = setInterval(() => {
+                            if(fireworks.length === 0 && particles.length === 0) {
+                                active = false;
+                                if(animationId) cancelAnimationFrame(animationId);
+                                animationId = null;
+                                ctx.clearRect(0,0, canvas.width, canvas.height);
+                                clearInterval(checker);
+                            }
+                        }, 200);
+                        setTimeout(() => {
+                            if(active) {
+                                active = false;
+                                if(animationId) cancelAnimationFrame(animationId);
+                                animationId = null;
+                                ctx.clearRect(0,0, canvas.width, canvas.height);
+                                if(checker) clearInterval(checker);
+                            }
+                        }, 4200);
+                    }
+                }, 300);
+            }, durationSec * 1000);
+            
+            if(animationId) cancelAnimationFrame(animationId);
+            animationId = requestAnimationFrame(updateAndDraw);
+        }
+        
+        // подключим кнопку с веселым эффектом
+        const btn = document.getElementById('saluteBtn');
+        btn.addEventListener('click', () => {
+            startFireworks(7);
+            // добавим вибрацию (если поддерживается)
+            if (navigator.vibrate) navigator.vibrate(50);
+            // маленькая анимация кнопки
+            btn.style.transform = 'scale(0.97)';
+            setTimeout(() => btn.style.transform = '', 120);
+        });
+        
+        // маленький эффект при загрузке: не активный , но можно сделать тихий мини-салют приветствия? 
+        // сделаем плавное появление звездного свечения ненадолго: ненавязчиво
+        setTimeout(() => {
+            // показать намёк на салют при загрузке (короткий 3 секунды, но не агрессивно)
+            if(!active) {
+                let oldActive = active;
+                startFireworks(3.2);
+                setTimeout(() => {
+                    // если все еще активен и не нажал пользователь — корректно. ничего не ломаем.
+                }, 100);
+            }
+        }, 500);
+        
+        // обработка очистки при уходе со страницы
+        window.addEventListener('beforeunload', () => {
+            if(animationId) cancelAnimationFrame(animationId);
+            if(intervalSalvo) clearInterval(intervalSalvo);
+        });
+    })();
+</script>
+</body>
+</html>
